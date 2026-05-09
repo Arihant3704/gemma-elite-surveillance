@@ -4,11 +4,9 @@
 
 Sixth Sense is a high-performance, local-inference security intelligence system designed for the **Gemma-4 Competition**. It integrates a tri-layered "Elite Stack" to provide instant alerts, semantic verification, and tactical reasoning—all running on a single local GPU.
 
-![Sixth Sense Secure](dashboard.png)
+TWO STATUS 
 *Status: SECURE - Stand Down Protocol active.*
-
-![Sixth Sense Hazard](hazard_demo.png)
-*Status: EMERGENCY - Tactical Interdiction initiated for unattended luggage.*
+*Status: EMERGENCY - Tactical Interdiction initiated .*
 
 ## 📸 Field Testing Gallery
 ### 🛡️ CASE 01: Fire Detection (Warehouse)
