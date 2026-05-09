@@ -3,345 +3,434 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmolVLM Vision Studio</title>
-    <link rel="stylesheet" href="index.css">
+    <title>Sixth Sense | Agentic Security Intelligence</title>
+    <!-- Professional Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --bg: #0a0b10;
+            --card: #15171e;
+            --accent: #3a86ff;
+            --text: #e0e0e0;
+            --danger: #ff4d4d;
+            --safe: #00ff88;
+            --warning: #ffcc00;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #ffffff10;
+            margin-bottom: 30px;
+        }
+
+        .logo { font-size: 24px; font-weight: 800; letter-spacing: -1px; color: var(--accent); }
+        
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; width: 100%; max-width: 1200px; }
+        .tab {
+            padding: 10px 20px;
+            background: #ffffff05;
+            border: 1px solid #ffffff10;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+        .tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid #ffffff05;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #888;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .intelligence-log { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 10px; 
+            max-height: 700px; 
+            overflow-y: auto; 
+            padding-right: 5px;
+        }
+        .log-item {
+            border-left: 2px solid var(--accent);
+            padding: 12px;
+            background: #ffffff03;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+            font-size: 13px;
+        }
+        .log-item:hover { background: #ffffff08; border-left-width: 4px; }
+        .log-item::before {
+            content: '●';
+            position: absolute;
+            left: -6px;
+            top: 15px;
+            color: var(--accent);
+            font-size: 10px;
+        }
+        .log-item.hazard { border-left-color: var(--danger); }
+        .log-item.hazard::before { color: var(--danger); }
+
+        .video-feed {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+        #webcam, #videoPlayer { width: 100%; height: 100%; object-fit: contain; }
+        
+        .btn {
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            background: var(--accent);
+            color: white;
+            font-size: 12px;
+        }
+        .btn:hover { opacity: 0.8; }
+        .btn.secondary { background: #333; }
+
+        .commander-box {
+            background: #3a86ff05;
+            border: 1px solid #3a86ff20;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            flex-grow: 1;
+            overflow-y: auto;
+            max-height: 600px;
+            color: #ddd;
+        }
+        
+        /* Markdown Styling */
+        .commander-box h1, .commander-box h2, .commander-box h3 { color: var(--accent); margin-top: 20px; }
+        .commander-box h2 { font-size: 18px; border-bottom: 1px solid #3a86ff30; padding-bottom: 5px; }
+        .commander-box ul { padding-left: 20px; }
+        .commander-box li { margin-bottom: 8px; }
+        .commander-box strong { color: white; }
+        .commander-box hr { border: 0; border-top: 1px solid #333; margin: 20px 0; }
+
+        #labSection { display: none; }
+        #statusBadge { font-size: 12px; padding: 6px 12px; border-radius: 4px; background: #00ff8820; color: var(--safe); transition: 0.5s; }
+    </style>
 </head>
 <body>
+    <div class="header">
+        <div class="logo">SIXTH SENSE <span style="font-weight: 300; font-size: 14px; color: #555;">v1.5 (Clean Output)</span></div>
+        <div id="statusBadge">STATUS: SECURE</div>
+    </div>
 
-    <div class="app-container">
-        <header>
-            <h1>SmolVLM Vision Studio</h1>
-            <div id="statusIndicator" class="status-inactive">
-                <span class="status-dot"></span>
-                <span id="statusText">Ready</span>
-                <span id="fpsDisplay" style="margin-left: 1rem; color: var(--success); font-size: 0.8rem; font-weight: 600; font-family: monospace;"></span>
-            </div>
-        </header>
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('dossier')">MISSION DOSSIER</div>
+        <div class="tab" onclick="switchTab('lab')">INTELLIGENCE LAB</div>
+    </div>
 
-        <div class="viewer-card">
-            <div class="mode-tabs">
-                <div class="mode-tab active" onclick="switchMode('live')">Live Webcam</div>
-                <div class="mode-tab" onclick="switchMode('upload')">Image Upload</div>
-                <div class="mode-tab" onclick="switchMode('video')">Video Upload</div>
-            </div>
-
-            <div class="viewer-wrapper">
-                <video id="videoFeed" autoplay playsinline></video>
-                <video id="videoPlayer" class="hidden" controls playsinline></video>
-                <img id="imagePreview" class="hidden" alt="Uploaded Image">
-                <canvas id="detectionCanvas"></canvas>
-            </div>
-            
-            <div id="uploadControls" class="control-group hidden" style="margin-top: 1.5rem;">
-                <label for="imageUpload">Select Image</label>
-                <input type="file" id="imageUpload" accept="image/*" class="hidden">
-                <button class="btn btn-upload" onclick="document.getElementById('imageUpload').click()">
-                    <span>Click to upload image</span>
-                </button>
-            </div>
-
-            <div id="videoUploadControls" class="control-group hidden" style="margin-top: 1.5rem;">
-                <label for="videoUpload">Select Video</label>
-                <input type="file" id="videoUpload" accept="video/*" class="hidden">
-                <button class="btn btn-upload" onclick="document.getElementById('videoUpload').click()">
-                    <span>Click to upload video</span>
-                </button>
-            </div>
+    <div id="dossierSection" class="main-grid">
+        <div class="card">
+            <div class="card-title">Intelligence Feed</div>
+            <div id="logContainer" class="intelligence-log"></div>
         </div>
-
-        <div class="controls-panel">
-            <div class="control-group">
-                <label for="baseURL">API Endpoint</label>
-                <input type="text" id="baseURL" value="http://localhost:8080">
+        <div class="card">
+            <div class="card-title">Tactical Briefing</div>
+            <div id="activeBriefing">Select a log entry to view the plan.</div>
+            <div id="briefingContent" style="display: none; height:100%;">
+                <h3 id="briefingTitle" style="color: var(--accent); margin:0 0 10px 0;"></h3>
+                <div id="briefingBody" class="commander-box"></div>
             </div>
-
-            <div class="control-group">
-                <label for="imageMarker">Special Marker</label>
-                <input type="text" id="imageMarker" value="<image>" placeholder="<image>">
-            </div>
-
-            <div class="control-group">
-                <label for="instructionText">Instruction</label>
-                <textarea id="instructionText" placeholder="What do you see?">What do you see?</textarea>
-            </div>
-
-            <button id="actionButton" class="btn btn-primary">Start Live Stream</button>
-            <button id="processImageButton" class="btn btn-primary hidden">Analyze Image</button>
-            <button id="videoInferenceButton" class="btn btn-primary hidden">Start Video Inference</button>
-        </div>
-
-        <div class="response-card">
-            <label>Model Response</label>
-            <textarea id="responseText" readonly placeholder="Waiting for inference..."></textarea>
-            <div id="debugStatus" style="margin-top: 10px; font-size: 11px; color: #6366f1;"></div>
         </div>
     </div>
 
-    <canvas id="processingCanvas" class="hidden"></canvas>
+    <div id="labSection" class="main-grid">
+        <div class="card">
+            <div class="card-title">Tactical Live Feed</div>
+            <div class="lab-container">
+                <div class="video-feed">
+                    <video id="webcam" autoplay playsinline style="display:none"></video>
+                    <video id="videoPlayer" controls style="display:none"></video>
+                    <img id="imagePreview" style="display:none; width:100%; height:100%; object-fit:contain;">
+                    <div id="placeholder" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#444;">Select an input source</div>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button class="btn" onclick="startCamera()">📷 Live Camera</button>
+                    <button class="btn secondary" onclick="document.getElementById('imageInput').click()">🖼️ Image</button>
+                    <button class="btn secondary" onclick="document.getElementById('videoInput').click()">🎞️ Video</button>
+                    <input type="file" id="imageInput" style="display:none" accept="image/*" onchange="handleImage(event)">
+                    <input type="file" id="videoInput" style="display:none" accept="video/*" onchange="handleVideo(event)">
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">Real-Time Intelligence Stream</div>
+            <div id="labAnalysis" class="commander-box">Waiting for tactical input...</div>
+        </div>
+    </div>
 
     <script>
-        const video = document.getElementById('videoFeed');
-        const videoPlayer = document.getElementById('videoPlayer');
-        const imagePreview = document.getElementById('imagePreview');
-        const detectionCanvas = document.getElementById('detectionCanvas');
-        const processingCanvas = document.getElementById('processingCanvas');
-        const baseURL = document.getElementById('baseURL');
-        const imageMarker = document.getElementById('imageMarker');
-        const instructionText = document.getElementById('instructionText');
-        const responseText = document.getElementById('responseText');
-        const debugStatus = document.getElementById('debugStatus');
-        const actionButton = document.getElementById('actionButton');
-        const processImageButton = document.getElementById('processImageButton');
-        const videoInferenceButton = document.getElementById('videoInferenceButton');
-        const imageUpload = document.getElementById('imageUpload');
-        const videoUpload = document.getElementById('videoUpload');
-        const statusIndicator = document.getElementById('statusIndicator');
-        const statusText = document.getElementById('statusText');
-        const fpsDisplay = document.getElementById('fpsDisplay');
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            if (event && event.target) event.target.classList.add('active');
+            document.getElementById('dossierSection').style.display = tab === 'dossier' ? 'grid' : 'none';
+            document.getElementById('labSection').style.display = tab === 'lab' ? 'grid' : 'none';
+            if (tab === 'dossier') loadDossier();
+        }
 
-        let lastInferenceTime = performance.now();
-        let frameCount = 0;
-        let fps = 0;
+        function showBriefing(log) {
+            document.getElementById('activeBriefing').style.display = 'none';
+            const content = document.getElementById('briefingContent');
+            content.style.display = 'block';
+            document.getElementById('briefingTitle').textContent = `MISSION BRIEFING: ${log.image || 'Captured Intel'}`;
+            document.getElementById('briefingBody').innerHTML = `
+                <p><strong>TIMESTAMP:</strong> ${log.timestamp}</p>
+                <p><strong>SCOUT ANALYSIS:</strong> ${log.scout_data}</p>
+                <hr>
+                ${marked.parse(log.commander_plan || 'No plan generated.')}
+            `;
+        }
 
-        let currentMode = 'live';
-        let stream;
-        let intervalId;
-        let isProcessing = false;
-        let uploadedImageBase64 = null;
-
-        function switchMode(mode) {
-            currentMode = mode;
-            handleStop();
-            
-            // Map modes to tab labels to ensure precise matching
-            const modeMap = {
-                'live': 'Live Webcam',
-                'upload': 'Image Upload',
-                'video': 'Video Upload'
-            };
-
-            document.querySelectorAll('.mode-tab').forEach(tab => {
-                tab.classList.toggle('active', tab.textContent === modeMap[mode]);
-            });
-            
-            // Hide everything first
-            video.classList.add('hidden');
-            videoPlayer.classList.add('hidden');
-            imagePreview.classList.add('hidden');
-            document.getElementById('uploadControls').classList.add('hidden');
-            document.getElementById('videoUploadControls').classList.add('hidden');
-            actionButton.classList.add('hidden');
-            processImageButton.classList.add('hidden');
-            videoInferenceButton.classList.add('hidden');
-
-            if (mode === 'live') {
-                video.classList.remove('hidden');
-                actionButton.classList.remove('hidden');
-                initCamera();
-            } else if (mode === 'upload') {
-                imagePreview.classList.remove('hidden');
-                document.getElementById('uploadControls').classList.remove('hidden');
-                processImageButton.classList.remove('hidden');
-            } else if (mode === 'video') {
-                videoPlayer.classList.remove('hidden');
-                document.getElementById('videoUploadControls').classList.remove('hidden');
-                videoInferenceButton.classList.remove('hidden');
+        async function loadDossier() {
+            const container = document.getElementById('logContainer');
+            if (!container) return;
+            container.innerHTML = '<em style="color: #666; padding: 20px; display: block;">Accessing Intelligence Server...</em>';
+            try {
+                const response = await fetch('http://localhost:8000/logs');
+                const data = await response.json();
+                container.innerHTML = '';
+                if (!data || data.length === 0) {
+                    container.innerHTML = '<em style="color: #666; padding: 20px; display: block;">No tactical data on record. Initiate a scan in the Lab.</em>';
+                    return;
+                }
+                data.reverse().forEach(item => {
+                    const div = document.createElement('div');
+                    const isHazard = /fire|smoke|weapon|intruder|knife|package|bag|backpack|luggage/i.test(item.scout_data);
+                    div.className = `log-item ${isHazard ? 'hazard' : ''}`;
+                    div.onclick = () => showBriefing(item);
+                    div.innerHTML = `<strong>${item.image || 'Mission Intel'}</strong> <span style="float:right; font-size:10px;">${item.timestamp}</span><br>
+                    <span style="font-size:12px; color:#888;">${(item.scout_data || '').substring(0, 80)}...</span>`;
+                    container.appendChild(div);
+                });
+            } catch (e) {
+                container.innerHTML = '<em style="color: var(--danger); padding: 20px; display: block;">❌ Intelligence Server Offline. Run ./start.sh</em>';
             }
-            clearCanvas();
         }
 
-        videoUpload.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const url = URL.createObjectURL(file);
-            videoPlayer.src = url;
-            clearCanvas();
-        });
-
-        imageUpload.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                uploadedImageBase64 = event.target.result;
-                imagePreview.src = uploadedImageBase64;
-                clearCanvas();
-            };
-            reader.readAsDataURL(file);
-        });
-
-        async function initCamera() {
-            try {
-                stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-                video.srcObject = stream;
-            } catch (err) { console.error(err); }
+        function hideAllInputs() {
+            ['webcam', 'videoPlayer', 'imagePreview', 'placeholder'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
         }
 
-        function clearCanvas() {
-            const ctx = detectionCanvas.getContext('2d');
-            ctx.clearRect(0, 0, detectionCanvas.width, detectionCanvas.height);
+        function startCamera() {
+            hideAllInputs();
+            const video = document.getElementById('webcam');
+            video.style.display = 'block';
+            navigator.mediaDevices.getUserMedia({ video: true }).then(stream => video.srcObject = stream);
         }
 
-        async function performInference() {
-            if (isProcessing && (currentMode === 'upload' || currentMode === 'video') && !isProcessingLoop) return;
+        let fullContent = "";
+        async function performInference(base64Image) {
+            const analysisBox = document.getElementById('labAnalysis');
+            analysisBox.innerHTML = "🛡️ <em>[SENTRY]: Initiating Rapid Scan...</em>";
             
-            const startTime = performance.now();
-            const base64 = captureFrame();
-            if (!base64) return;
-
-            statusIndicator.classList.add('status-active');
-            statusText.textContent = "Processing...";
-            clearCanvas();
-
-            const instruction = instructionText.value || "What do you see?";
-            
-            debugStatus.textContent = "Sending " + (base64.length/1024).toFixed(1) + "KB to " + baseURL.value;
-
             try {
-                const response = await fetch(`${baseURL.value}/v1/chat/completions`, {
+                // Convert base64 back to file for the new API
+                const blob = await (await fetch(`data:image/jpeg;base64,${base64Image}`)).blob();
+                const formData = new FormData();
+                formData.append('file', blob, 'capture.jpg');
+
+                // 1. CALL UNIFIED ORCHESTRATOR (YOLO-World)
+                const response = await fetch('http://localhost:8000/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                
+                const sentryOutput = data.sentry.objects.length > 0 
+                    ? `⚠️ HAZARD DETECTED: [${data.sentry.objects.join(', ')}]` 
+                    : "✅ NO IMMEDIATE HAZARD DETECTED";
+
+                analysisBox.innerHTML = `🛡️ <strong>[SENTRY]:</strong> ${sentryOutput}<br><hr><br>`;
+                analysisBox.innerHTML += `🔭 <em>[SCOUT]: Initializing Vision Analysis...</em><br>`;
+
+                // 2. SCOUT (Direct to 8080 for speed)
+                const vResponse = await fetch('http://localhost:8080/v1/chat/completions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        messages: [{ role: 'user', content: [
+                            { type: 'text', text: 'STRICT SECURITY AUDIT: 1. Is there a KNIFE or WEAPON in the hands? 2. Is there actual SMOKE or FLAME (Warning: Do not mistake bright streetlights or glare for fire)? 3. Is there an unattended bag? Be extremely literal. If you see a person, check their hands for a blade.' },
+                            { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${base64Image}` } }
+                        ]}],
+                        max_tokens: 200
+                    })
+                });
+                const vData = await vResponse.json();
+                const scoutMsg = vData.choices[0].message.content;
+                
+                // Hazard Check for Status Badge & Commander logic
+                const isHazard = /fire|smoke|weapon|intruder|knife|package|hazard|threat|breach|bag|backpack|luggage|unattended|alone|left/i.test(scoutMsg);
+                const badge = document.getElementById('statusBadge');
+                
+                if (isHazard) {
+                    badge.textContent = "STATUS: EMERGENCY";
+                    badge.style.background = "var(--danger)";
+                    badge.style.color = "white";
+                } else {
+                    badge.textContent = "STATUS: SECURE";
+                    badge.style.background = "#00ff8820";
+                    badge.style.color = "var(--safe)";
+                }
+
+                const scoutHeader = `🛡️ <strong>[SENTRY]:</strong> ${sentryOutput}<br>✅ <strong>[SCOUT]:</strong> ${scoutMsg}<br><hr><br>`;
+                
+                if (!isHazard) {
+                    const secureMsg = "✅ STATUS: SECURE. No tactical intervention required. Monitoring environment for changes.";
+                    analysisBox.innerHTML = scoutHeader + `🏆 <strong>[COMMANDER]:</strong><br>${secureMsg}`;
+                    fetch('http://localhost:8000/save_log', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            image: "SECURE SCAN",
+                            scout_data: scoutMsg,
+                            commander_plan: secureMsg
+                        })
+                    });
+                    return; // EXIT EARLY
+                }
+
+                analysisBox.innerHTML = scoutHeader + `🧠 <em>[COMMANDER]: Streaming Tactical Plan...</em>`;
+
+                // 3. COMMANDER (Gemma-4) - STREAMING
+                const rResponse = await fetch('http://localhost:8081/v1/chat/completions', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         messages: [
-                            {
-                                role: "user",
-                                content: [
-                                    { type: "image_url", image_url: { url: base64 } },
-                                    { type: "text", text: `<image>\n${instruction}` }
-                                ]
-                            }
+                            { role: 'system', content: 'You are an ELITE COMMANDER. Generate a CONCISE, BULLET-POINT Action Plan. NO PARAGRAPHS. NO LONG INTROS. Format: ## PHASE [X] followed by a simple bulleted list of tasks.' },
+                            { role: 'user', content: `SITUATION: ${scoutMsg}. Give me the bullet-point plan.` }
                         ],
-                        temperature: 0.1,
-                        max_tokens: 256,
-                        stop: ["<|im_start|>", "<|im_end|>", "<end_of_utterance>", "User:", "Assistant:"]
+                        max_tokens: 800,
+                        stream: true
                     })
                 });
 
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const data = await response.json();
-                const content = data.choices[0].message.content.trim();
-                responseText.value = content;
-                
-                // Parse and draw bounding boxes if any
-                drawBoundingBoxes(content);
-                
-            } catch (err) {
-                responseText.value = `Error: ${err.message}`;
-            } finally {
-                statusIndicator.classList.remove('status-active');
-                statusText.textContent = currentMode === 'live' ? "Live" : "Idle";
-                
-                // Calculate and display Latency/FPS
-                const endTime = performance.now();
-                const latency = Math.round(endTime - startTime);
-                const fps = (1000 / latency).toFixed(1);
-                fpsDisplay.textContent = `⚡ ${latency}ms (${fps} FPS)`;
-            }
-        }
+                const reader = rResponse.body.getReader();
+                const decoder = new TextDecoder();
+                let accumulatedText = "";
 
-        function drawBoundingBoxes(text) {
-            // Regex for SmolVLM standard coordinate format: [<y1>, <x1>, <y2>, <x2>] or similar
-            // Coordinates are usually 0-1000 normalized
-            const boxRegex = /\[\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\]/g;
-            const boxes = [];
-            let match;
-            
-            while ((match = boxRegex.exec(text)) !== null) {
-                boxes.push({
-                    y1: parseInt(match[1]),
-                    x1: parseInt(match[2]),
-                    y2: parseInt(match[3]),
-                    x2: parseInt(match[4])
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    
+                    const chunk = decoder.decode(value);
+                    const lines = chunk.split('\n');
+                    
+                    for (const line of lines) {
+                        if (line.startsWith('data: ')) {
+                            try {
+                                const data = JSON.parse(line.substring(6));
+                                const delta = data.choices[0].delta.content || "";
+                                accumulatedText += delta;
+                                // PERSISTENT HEADERS + MARKDOWN
+                                analysisBox.innerHTML = scoutHeader + `🏆 <strong>[COMMANDER]:</strong><br>` + marked.parse(accumulatedText);
+                                analysisBox.scrollTop = analysisBox.scrollHeight;
+                            } catch (e) {}
+                        }
+                    }
+                }
+                
+                // SAVE LOG AFTER STREAMING COMPLETE
+                fetch('http://localhost:8000/save_log', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        image: "TACTICAL SCAN",
+                        scout_data: scoutMsg,
+                        commander_plan: accumulatedText
+                    })
                 });
+
+            } catch (e) {
+                analysisBox.innerHTML += "<br>❌ <strong>ERROR:</strong> Intelligence servers unreachable.";
             }
-
-            if (boxes.length === 0) return;
-
-            const ctx = detectionCanvas.getContext('2d');
-            const w = detectionCanvas.width;
-            const h = detectionCanvas.height;
-
-            boxes.forEach(box => {
-                // Denormalize 0-1000 to pixels
-                const x = (box.x1 / 1000) * w;
-                const y = (box.y1 / 1000) * h;
-                const width = ((box.x2 - box.x1) / 1000) * w;
-                const height = ((box.y2 - box.y1) / 1000) * h;
-
-                ctx.strokeStyle = '#22c55e';
-                ctx.lineWidth = 3;
-                ctx.strokeRect(x, y, width, height);
-
-                // Label background
-                ctx.fillStyle = '#22c55e';
-                ctx.fillRect(x, y - 20, 80, 20);
-                ctx.fillStyle = 'white';
-                ctx.font = 'bold 12px Inter';
-                ctx.fillText('DETECTED', x + 5, y - 5);
-            });
         }
 
-        function captureFrame() {
-            let target;
-            if (currentMode === 'live') target = video;
-            else if (currentMode === 'upload') target = imagePreview;
-            else if (currentMode === 'video') target = videoPlayer;
-
-            if (currentMode === 'live' && (!stream || !video.videoWidth)) return null;
-            if (currentMode === 'upload' && !uploadedImageBase64) return null;
-            if (currentMode === 'video' && !videoPlayer.src) return null;
-
-            const isVideo = currentMode === 'live' || currentMode === 'video';
-            const sourceW = isVideo ? target.videoWidth : target.naturalWidth;
-            const sourceH = isVideo ? target.videoHeight : target.naturalHeight;
-            
-            if (!sourceW || !sourceH) return null;
-
-            processingCanvas.width = 512; // SmolVLM is trained on 512x512
-            processingCanvas.height = 512;
-            
-            detectionCanvas.width = target.clientWidth;
-            detectionCanvas.height = target.clientHeight;
-            
-            const ctx = processingCanvas.getContext('2d');
-            ctx.drawImage(target, 0, 0, 512, 512);
-            return processingCanvas.toDataURL('image/jpeg', 0.8);
+        function handleImage(event) {
+            hideAllInputs();
+            const file = event.target.files[0];
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = document.getElementById('imagePreview');
+                img.src = e.target.result;
+                img.style.display = 'block';
+                const base64 = e.target.result.split(',')[1];
+                performInference(base64);
+            };
+            reader.readAsDataURL(file);
         }
 
-        let isProcessingLoop = false;
-        function handleStart() {
-            isProcessing = true;
-            isProcessingLoop = true;
-            
-            const btn = currentMode === 'live' ? actionButton : videoInferenceButton;
-            btn.textContent = currentMode === 'live' ? "Stop Live Stream" : "Stop Video Inference";
-            btn.classList.replace('btn-primary', 'btn-danger');
-            
-            if (currentMode === 'video') videoPlayer.play();
-            
-            performInference();
-            intervalId = setInterval(performInference, 2000);
+        function handleVideo(event) {
+            hideAllInputs();
+            const file = event.target.files[0];
+            const url = URL.createObjectURL(file);
+            const video = document.getElementById('videoPlayer');
+            video.src = url;
+            video.style.display = 'block';
+            document.getElementById('labAnalysis').textContent = "Analyzing video stream. Pause to scan.";
         }
 
-        function handleStop() {
-            isProcessing = false;
-            isProcessingLoop = false;
-            if (intervalId) { clearInterval(intervalId); intervalId = null; }
-            
-            actionButton.textContent = "Start Live Stream";
-            actionButton.classList.replace('btn-danger', 'btn-primary');
-            
-            videoInferenceButton.textContent = "Start Video Inference";
-            videoInferenceButton.classList.replace('btn-danger', 'btn-primary');
-            
-            if (currentMode === 'video') videoPlayer.pause();
-        }
-
-        actionButton.addEventListener('click', () => isProcessing ? handleStop() : handleStart());
-        videoInferenceButton.addEventListener('click', () => isProcessing ? handleStop() : handleStart());
-        processImageButton.addEventListener('click', performInference);
-
-        window.addEventListener('DOMContentLoaded', () => { initCamera(); });
+        loadDossier();
+        setInterval(loadDossier, 5000);
     </script>
 </body>
 </html>

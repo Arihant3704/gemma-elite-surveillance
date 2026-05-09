@@ -1,0 +1,22 @@
+🛡️ [SENTRY]: ⚠️ HAZARD DETECTED: [backpack, person]
+✅ [SCOUT]: A person who appears to be in a dark alleyway is seen with a knife in their hands.
+
+🏆 [COMMANDER]:
+PHASE 1: ASSESSMENT AND DETECTION
+Establish visual confirmation and distance.
+Identify the subject, weapon type, and direction of travel.
+Determine immediate threat level (hostile intent confirmed).
+Alert immediate backup/relevant authorities with precise location details.
+Establish a safe observation perimeter.
+PHASE 2: CONTAINMENT AND ENGAGEMENT
+Initiate pre-planned approach/intervention strategy.
+Utilize non-lethal deterrence if feasible.
+Execute immediate tactical engagement to neutralize the weapon.
+Prioritize the safety of bystanders and responding units.
+Secure the subject immediately following neutralization.
+PHASE 3: SECUREMENT AND REPORTING
+Conduct thorough scene sweep for secondary threats or evidence.
+Render aid to any injured parties.
+Secure the weapon and the suspect for evidence processing.
+Provide detailed, concise incident report to command structure.
+Await further instructions.

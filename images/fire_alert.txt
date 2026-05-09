@@ -1,0 +1,19 @@
+🛡️ [SENTRY]: ✅ NO IMMEDIATE HAZARD DETECTED
+✅ [SCOUT]: The camera recorded an active FIRE or SMOKE in the room.
+
+🏆 [COMMANDER]:
+PHASE 1: IMMEDIATE RESPONSE
+Activate emergency alarm immediately.
+Confirm fire/smoke source via visual/audio confirmation.
+Initiate rapid evacuation protocol.
+Ensure all personnel exit the area swiftly.
+PHASE 2: CONTAINMENT AND ASSESSMENT
+Designate a safe assembly point outside the hazard zone.
+Verify all occupants have evacuated.
+Do not re-enter the area for any reason.
+Contact emergency services (911/local equivalent) immediately.
+PHASE 3: POST-INCIDENT
+Provide emergency services with precise location and nature of the incident.
+Secure the perimeter until authorities arrive.
+Document the visual evidence (camera footage).
+Await official clearance before any further action.

@@ -1,22 +1,25 @@
-# Logs
-server.log
+# Sixth Sense - Ignored Files
+
+# Intelligence History
+intelligence_logs.json
 *.log
 
-# OS Files
-.DS_Store
-Thumbs.db
+# Large Model Weights (Downloaded via setup.sh)
+models/
+*.pt
+*.gguf
+*.bin
 
-# Environments / Dependencies
-node_modules/
+# Binaries & Environments
+llama-server
 .venv/
 env/
 __pycache__/
 
-# Model Files (Optional: If you ever move them into this folder)
-*.gguf
-*.bin
-
-# Browser / Editor
+# System & Editor
+.DS_Store
+Thumbs.db
 .vscode/
 .idea/
 .gemini/
+index.html_fragment.js
